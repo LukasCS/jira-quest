@@ -9,6 +9,36 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Windows: npm and npx are .cmd files that subprocess finds only by full path, and program
+# output is UTF-8 while Python reads it as the Windows code page by default.
+if sys.platform == "win32":
+    import shutil as _shutil
+    _subprocess_run = subprocess.run
+    _subprocess_popen = subprocess.Popen
+
+    def _win_args(cmd, kw):
+        if isinstance(cmd, (list, tuple)) and cmd and not kw.get("shell"):
+            found = _shutil.which(str(cmd[0]))
+            if found:
+                cmd = [found, *cmd[1:]]
+        if kw.get("text") or kw.get("universal_newlines"):
+            kw.setdefault("encoding", "utf-8")
+            kw.setdefault("errors", "replace")
+        return cmd, kw
+
+    def _run(cmd, *args, **kw):
+        cmd, kw = _win_args(cmd, kw)
+        return _subprocess_run(cmd, *args, **kw)
+
+    class _Popen(_subprocess_popen):
+        def __init__(self, cmd, *args, **kw):
+            cmd, kw = _win_args(cmd, kw)
+            super().__init__(cmd, *args, **kw)
+
+    subprocess.run = _run
+    subprocess.Popen = _Popen
+
+
 ROOT = Path(__file__).resolve().parent.parent
 NODE = ["node", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON"]
 
@@ -37,8 +67,8 @@ def run(cmd):
 
 
 out = run(["npm", "test", "--silent"]).stdout
-same("tests passing (npm test)", int(re.search(r"# pass (\d+)", out).group(1)), STATED["tests"])
-fails = int(re.search(r"# fail (\d+)", out).group(1))
+same("tests passing (npm test)", int(re.search(r"(?:#|\u2139) pass (\d+)", out).group(1)), STATED["tests"])
+fails = int(re.search(r"(?:#|\u2139) fail (\d+)", out).group(1))
 same("tests failing (npm test)", fails, 0)
 
 out = run(NODE + ["tools/page-smoke.mjs"]).stdout
