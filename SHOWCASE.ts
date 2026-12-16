@@ -1,0 +1,26 @@
+  {
+    slug: 'jira-quest',
+    row: 32,
+    skill: 'Jira',
+    name: 'Jira Quest',
+    tagline: 'A Forge app for Jira that turns tickets into RPG quests with experience points and a team leaderboard.',
+    summary: [
+      'Every ticket gets an XP value and a rank from its type, priority and story points. Closing a ticket pays its assignee; reopening it takes the XP back. A project page shows the open quests and the party with levels, classes and achievements, and an issue panel shows one ticket as a quest card.',
+      'The app is complete but has not been deployed yet: deploying needs a Forge login and a Jira site. The tests and the replay run the app\'s own code against a mocked Jira API with invented tickets and people, and the browser page runs the same rules file as the app.',
+    ],
+    kinds: ['web', 'integration'],
+    stack: ['Atlassian Forge', 'Jira REST API', 'UI Kit', 'React', 'JavaScript', 'Node.js'],
+    live: { url: 'https://lukascs.github.io/jira-quest/', label: 'Replay the test run or try the rules', embed: true },
+    checks: [
+      '22 automated tests: game rules, the trigger and resolvers against a mocked Jira API, the site copy of the rules and the replay.',
+      'Recorded test run on 2026-12-16 (mocked Jira, invented data): 18 events, 56 API calls, 15 storage writes, 1,256 XP paid and 90 taken back; a duplicated event wrote nothing.',
+      'Not run yet: forge lint, deploy and install, a real Jira site, the screens inside Jira.',
+    ],
+    shots: [
+      { file: 'jira-quest-1', alt: 'The quest board at the start of the recorded test sprint: 14 open tickets (13 quests and one epic) with ranks and XP, and an empty party.' },
+      { file: 'jira-quest-2', alt: 'Bram closes an S-rank bug, earns 220 XP, reaches level 2 and gets the Dragon Slayer achievement.' },
+      { file: 'jira-quest-3', alt: 'A closed ticket is reopened and its 90 XP are taken back from Ana.' },
+      { file: 'jira-quest-4', alt: 'The end of the sprint: only the epic is still open, and four heroes are on the leaderboard.' },
+      { file: 'jira-quest-5', alt: 'The try-it tab after closing three invented tickets in the browser.' },
+    ],
+  },
