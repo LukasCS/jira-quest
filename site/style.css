@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "DejaVu Sans", Arial, sans-serif; background: #f4f5f7; color: #172b4d; }
+header, main, footer { max-width: 1300px; margin: 0 auto; padding: 0 16px; }
+header h1 { margin: 16px 0 4px; }
+header p { margin: 0 0 12px; max-width: 900px; }
+canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; }
+.tab { padding: 8px 14px; border: 1px solid #c1c7d0; background: #fff; border-radius: 6px; cursor: pointer; }
+.tab.on { background: #0052cc; color: #fff; border-color: #0052cc; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+button { padding: 6px 12px; border-radius: 4px; border: 1px solid #c1c7d0; background: #fff; cursor: pointer; }
+#step { flex: 1; min-width: 200px; }
+.label { background: #fffae6; padding: 8px 12px; border-radius: 6px; }
+#sandbox { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 6px; }
+#sandbox .t { background: #fff; border-radius: 6px; padding: 6px 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+#sandbox .t.done { opacity: .6; }
+output { font-weight: 700; }
+.how { margin: 16px 0; }
+footer { padding: 16px; color: #5e6c84; }

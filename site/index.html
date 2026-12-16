@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira Quest: Jira tickets as RPG quests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Jira Quest</h1>
+  <p>An Atlassian Forge app for Jira. Every ticket becomes a quest worth experience points (XP);
+  closing it pays the assignee, reopening it takes the XP back, and the project page shows a party leaderboard.</p>
+  <nav>
+    <button id="tab-replay" class="tab on">Replay a recorded test run</button>
+    <button id="tab-try" class="tab">Try the rules yourself</button>
+  </nav>
+</header>
+
+<main>
+  <canvas id="board" width="1280" height="800" aria-label="Jira Quest board"></canvas>
+
+  <section id="replay-controls">
+    <p class="label" id="run-label"></p>
+    <div class="row">
+      <button id="prev">Back</button>
+      <button id="play">Play</button>
+      <button id="next">Next</button>
+      <input id="step" type="range" min="0" value="0" aria-label="Step">
+      <span id="step-text"></span>
+    </div>
+    <p id="run-totals"></p>
+  </section>
+
+  <section id="try-controls" hidden>
+    <p class="label">Runs in this tab with the same game rules file the app uses (quest/rules.js, a byte-for-byte copy of src/quest/rules.js). No Jira, no server. Tickets and people are invented.</p>
+    <div id="sandbox"></div>
+    <div class="row"><button id="reset">Start over</button></div>
+    <h2>XP for one ticket</h2>
+    <form id="calc" class="row">
+      <label>Type <select name="type"><option>Bug</option><option>Story</option><option>Task</option><option>Sub-task</option><option>Epic</option></select></label>
+      <label>Priority <select name="priority"><option>Highest</option><option>High</option><option selected>Medium</option><option>Low</option><option>Lowest</option></select></label>
+      <label>Story points <input name="points" type="number" min="0" max="40" value="3"></label>
+      <output id="calc-out"></output>
+    </form>
+  </section>
+
+  <section class="how">
+    <h2>How XP works</h2>
+    <p>XP = (base for the ticket type + 10 per story point, at most 13 points) × priority.
+    Bases: Story 50, Bug 30, Task 20, Sub-task 10, Epic 0 (an epic is a campaign, not a quest).
+    Priority: Highest ×2, High ×1.5, Medium ×1, Low ×0.75, Lowest ×0.5. Rank: S from 150 XP, A from 100, B from 60, C from 30, else D.
+    Level n needs 50 × n × (n − 1) XP in total.</p>
+  </section>
+</main>
+<footer><a href="https://github.com/LukasCS/jira-quest">Source code</a> · MIT licence</footer>
+<script src="draw.js"></script>
+<script src="runs/run.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
