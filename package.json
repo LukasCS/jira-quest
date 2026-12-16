@@ -1,0 +1,28 @@
+{
+  "name": "jira-quest",
+  "version": "0.1.0",
+  "description": "Atlassian Forge app for Jira: tickets become RPG quests with experience points.",
+  "scripts": {
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"test/*.test.js\"",
+    "check:manifest": "node tools/check-manifest.js",
+    "build:check": "node tools/bundle-check.js",
+    "build:site": "node tools/build-site.js",
+    "record": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/record-run.mjs",
+    "smoke": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/page-smoke.mjs",
+    "shots": "cd tools/shots && npm ci --no-audit --no-fund && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON render_shots.mjs",
+    "see": "python3 tools/see_it_run.py"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}
