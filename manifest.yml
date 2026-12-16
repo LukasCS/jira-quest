@@ -1,0 +1,44 @@
+modules:
+  jira:projectPage:
+    - key: jira-quest-board
+      resource: board
+      resolver:
+        function: resolver
+      render: native
+      title: Jira Quest
+  jira:issuePanel:
+    - key: jira-quest-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Quest
+      icon: resource:icons;quest.svg
+  trigger:
+    - key: jira-quest-issue-events
+      function: issue-events
+      events:
+        - avi:jira:updated:issue
+        - avi:jira:created:issue
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: issue-events
+      handler: index.onIssueEvent
+resources:
+  - key: board
+    path: src/frontend/board.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: icons
+    path: static/icons
+app:
+  runtime:
+    name: nodejs22.x
+  # `forge register` replaces this id with the app's real id (laptop step).
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
